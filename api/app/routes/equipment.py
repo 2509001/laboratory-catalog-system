@@ -228,3 +228,47 @@ def create_maintenance(
         "maintenance_id": maintenance_id,
         "equipment_id": str(equipment_id)
     }
+
+
+@router.get("/categories")
+def get_categories():
+    with engine.connect() as connection:
+        result = connection.execute(
+            text("""
+                SELECT
+                    category_id,
+                    name,
+                    description
+                FROM categories
+                ORDER BY name
+            """)
+        )
+        return result.mappings().all()
+
+
+@router.get("/equipment/{equipment_id}/maintenance")
+def get_equipment_maintenance(equipment_id: UUID):
+    with engine.connect() as connection:
+        exists = connection.execute(
+            text("SELECT 1 FROM equipment WHERE equipment_id = :equipment_id"),
+            {"equipment_id": str(equipment_id)}
+        ).first()
+
+        if exists is None:
+            raise HTTPException(status_code=404, detail="Equipment not found")
+
+        result = connection.execute(
+            text("""
+                SELECT
+                    maintenance_id,
+                    equipment_id,
+                    maintenance_date,
+                    maintenance_type,
+                    description
+                FROM maintenance_records
+                WHERE equipment_id = :equipment_id
+                ORDER BY maintenance_date DESC, created_at DESC
+            """),
+            {"equipment_id": str(equipment_id)}
+        )
+        return result.mappings().all()
