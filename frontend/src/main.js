@@ -82,7 +82,13 @@ function renderApp() {
     <div class="app-shell">
       <aside class="sidebar ${state.mobileMenuOpen ? "open" : ""}" id="sidebar">
         <div class="sidebar-brand">
-          <div class="brand-emblem">${icons.cpu}</div>
+          <div class="brand-emblem" style="padding: 0; overflow: hidden; background: transparent;">
+            <img
+              src="/upy-emblem.png"
+              alt="Logo UPY"
+              style="width: 38px; height: 38px; border-radius: 8px; object-fit: cover; display: block;"
+            />
+          </div>
           <div class="brand-text">
             <h1>UPY Lab Catalog</h1>
             <span>Electronics Laboratory</span>

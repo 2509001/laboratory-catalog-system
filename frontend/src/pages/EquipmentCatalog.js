@@ -33,6 +33,20 @@ export function renderCatalogPage(state) {
   });
 
   return `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img
+          src="/upy-logo.png"
+          alt="Logo UPY"
+          style="width:36px; height:36px; border-radius:8px; object-fit:contain; flex-shrink:0;"
+        />
+        <div>
+          <h2 style="margin:0; font-size:18px; font-weight:700; color:var(--text-primary);">Equipment Catalog</h2>
+          <span style="font-size:12px; color:var(--text-muted);">Universidad Politécnica de Yucatán</span>
+        </div>
+      </div>
+    </div>
+
     <div class="toolbar">
       <div class="search-box">
         ${icons.search}
